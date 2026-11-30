@@ -1,5 +1,5 @@
 
-:root { color-scheme: light; --wine:#6f1a1f; --paper:#f4f0f0; --link:#ffd7d9; --ink:#f4f0f0; font:16px/1.55 FreeSans,Helvetica,Arial,sans-serif; background:var(--wine); color:var(--ink); }
+:root { color-scheme: light; --wine:#fff; --paper:#000; --link:#000; --ink:#000; font:16px/1.55 FreeSans,Helvetica,Arial,sans-serif; background:var(--wine); color:var(--ink); }
 * { box-sizing:border-box; }
 html { min-height:100%; }
 body { margin:0; background:var(--wine); color:var(--ink); }
@@ -7,7 +7,7 @@ a { color:var(--link); text-decoration:underline; text-underline-offset:.12em; }
 a:hover { color:var(--wine); background:var(--paper); }
 a:focus-visible { outline:2px solid var(--paper); outline-offset:3px; }
 header, footer { width:100%; padding:12px 2.5%; }
-header { border-bottom:1px solid rgb(255 255 255 / 32%); }
+header { border-bottom:1px solid rgb(0 0 0 / 28%); }
 .toplinks { margin:0 0 14px; font-size:.92rem; }
 .toplinks a { margin-right:8px; }
 .brand { margin:0; font-size:2rem; line-height:1.15; }
@@ -29,8 +29,8 @@ article ul, article ol { margin:8px 0 16px; padding-left:26px; }
 article li { margin:4px 0; }
 code, pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
 code { overflow-wrap:anywhere; }
-pre { overflow-x:auto; padding:12px; border:1px solid rgb(255 255 255 / 38%); white-space:pre-wrap; }
+pre { overflow-x:auto; padding:12px; border:1px solid rgb(0 0 0 / 38%); white-space:pre-wrap; }
 pre code { color:inherit; }
 .warning { margin:18px 0; padding:12px; border:2px solid var(--paper); }
-footer { border-top:1px solid rgb(255 255 255 / 32%); font-size:.9rem; }
-@media(max-width:760px) { .layout { display:block; padding-top:16px; } .directory { margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid rgb(255 255 255 / 32%); } .directory>ul { columns:2; } .brand { font-size:1.7rem; } }
+footer { border-top:1px solid rgb(0 0 0 / 28%); font-size:.9rem; }
+@media(max-width:760px) { .layout { display:block; padding-top:16px; } .directory { margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid rgb(0 0 0 / 28%); } .directory>ul { columns:2; } .brand { font-size:1.7rem; } }
