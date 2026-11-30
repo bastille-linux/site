@@ -1,42 +1,65 @@
-# Update Bastille
+## Updates
 
-Open **Software Update** from the desktop menu, or run the updater through
-Polkit authorization:
 
-```sh
+Update a live USB image or an installed system, with distinct behavior for each.
+
+
+
+### Open Software Update
+
+
+Use the Software Update application or run this command from a terminal:
+
+
+```
 pkexec /usr/local/sbin/bastille-update apply
 ```
 
-## Live USB
 
-Keep the Bastille USB connected and make sure the session has network access.
-The updater downloads the current image and verifies its SHA-256 checksum before
-replacing the image on the USB. Reboot when the update finishes to use it.
+`pkexec` requests desktop administrator authorization. The supported flow uses Polkit; `sudo bastille-update apply` does not use that authorization path.
 
-The previous image is kept for rollback. If the new image has a problem, boot
-the live session and restore the previous image before rebooting:
 
-```sh
+
+### Live USB update
+
+
+On a live system, the updater checks for a newer image, downloads it, verifies it, and replaces the image on the USB. Keep the computer powered and do not remove the USB while it is writing. After completion, reboot to start the new image. The updater keeps the prior image as a rollback copy.
+
+
+
+#### Roll back the live image
+
+
+If the updated USB fails before you reboot into a different image, boot the currently running live session and run:
+
+
+```
 pkexec /usr/local/sbin/bastille-update rollback
 ```
 
-## Installed system
 
-The updater verifies Bastille system files, creates a local recovery point,
-then upgrades Debian packages from signed repositories. Keep the computer
-connected to power and a working network while it runs. Read [Backups and
-recovery](recovery.md) to learn what the recovery point contains.
+Rollback restores the previous image slot on the USB. It is not an undo mechanism for files or changes made after booting the new image.
 
-The live USB rollback command does not revert package updates on an installed
-system. `sudo bastille-update apply` does not follow the Polkit authorization
-path used by the desktop launcher.
 
-## Check status
 
-```sh
-bastille-update check
-bastille-update --version
-```
+### Installed system update
 
-See [What's New](whats-new.md) for release notes. The rendered guide is
-[available on the website](../www/updates.html).
+
+On an installed system, the updater verifies Bastille system files, creates a local recovery point, and applies Debian package updates. It does not replace the installation with a live image. Save your work and keep the computer connected to power. Log out or reboot after completion if prompted.
+
+
+
+### Before updating
+
+
+- Back up important personal files.
+- Ensure a stable network connection and adequate disk space.
+- Do not interrupt a system package operation or image write.
+- Read the release notes for known changes and upgrade instructions.
+
+
+
+### If an update fails
+
+
+Record the displayed error and inspect the updater logs locally. For an installed system, use the recovery point tools described in [Backups and recovery](recovery.html). The live USB rollback command applies only to the live image workflow. Report reproducible problems with the release, architecture, and redacted logs in the [distro issue tracker](https://github.com/bastille-linux/bastille/issues).

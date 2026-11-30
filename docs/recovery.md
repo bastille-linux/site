@@ -1,62 +1,53 @@
-# Backups and recovery
+## Backups and recovery
 
-Bastille provides age-encrypted home backups and small local recovery points for
-installed-system configuration.
 
-## Back up your home directory
+Keep recoverable copies of personal data and understand the system recovery tools.
 
-Attach an external drive and replace the example path with its mounted location:
 
-```sh
-bastille-backup create /media/$USER/backup/bastille-home.age
-```
 
-The tool prompts for an age passphrase. Keep it safe and separate from the
-backup drive; without it, the archive cannot be decrypted. Cache files and the
-desktop trash are omitted.
+### Back up personal data
 
-List the files in an archive before restoring it:
 
-```sh
-bastille-backup list /media/$USER/backup/bastille-home.age
-```
+Encryption protects data at rest when the device is powered off and the keys are unavailable; it does not protect a file from deletion, disk failure, theft while unlocked, or a compromised running system. Keep a separate backup and test that you can restore it.
 
-Restore writes to a new directory by default. To specify a destination, pass a
-path as the third argument. Restoring into the current home directory is an
-explicit merge:
 
-```sh
-bastille-backup restore /media/$USER/backup/bastille-home.age
-bastille-backup restore /media/$USER/backup/bastille-home.age --into-home
-```
 
-Store backups on separate media and periodically check that you can list and
-restore them.
+### Age-encrypted home backup
 
-## Installed-system recovery points
 
-Before an installed-system package update, Bastille saves a protected local
-archive of selected system configuration. It does not include your home
-folder, application data, or a full disk image, so it is not a substitute for
-an external backup.
+Bastille includes a home backup tool that can create an age-encrypted archive. Encryption uses a recipient/key arrangement selected during backup setup; keep the corresponding recovery secret in a separate safe place. If the secret is lost, the backup may be unrecoverable. If both the backup and secret are stored together, theft of that location defeats the separation.
 
-From a rescue shell with administrator rights, list points and restore one by
-its listed name:
 
-```sh
-sudo bastille-recovery list
-sudo bastille-recovery restore <name>
-```
+Choose an external destination with enough space. Verify the tool’s completion message and retain more than one backup generation if the data matters. Periodically restore a noncritical file to confirm the archive is usable.
 
-Reboot after restoring. Recovery points are stored under
-`/var/lib/bastille/recovery`; five are retained by default. Restoring replaces
-the covered configuration files.
 
-## Live USB rollback
 
-A live-image update keeps its previous bootable image on the USB. Run
-`pkexec /usr/local/sbin/bastille-update rollback` from the live session before
-rebooting to switch back. This does not roll back package updates on an
-installed system. See [Update Bastille](updates.md).
+### Local recovery points
 
-The [rendered recovery guide](../www/recovery.html) is on the website.
+
+The installed-system updater creates a local recovery point before applying system changes. A recovery point is stored on the same computer and is not a substitute for an external backup. Disk failure, theft, or damage can destroy both the system and its local recovery data.
+
+
+
+### Restore and recovery
+
+
+Use the recovery interface or the documented recovery utility from the running system. Review the target, source, and overwrite warnings before confirming. If the installed system cannot boot, boot trusted recovery media and unlock the encrypted disk with the correct passphrase. Do not format or reinstall until you have decided whether personal data must be recovered.
+
+
+
+### Live USB rollback
+
+
+The live updater retains the previous image and can restore it with `pkexec /usr/local/sbin/bastille-update rollback` from the active live environment. This restores the previous boot image only; it does not restore personal files.
+
+
+
+### Recovery checklist
+
+
+- Stop writing to a disk that may contain the only copy of important data.
+- Record what changed and the exact error.
+- Check for a separate backup before using destructive repair tools.
+- Unlock encrypted storage only on a trusted system.
+- After recovery, create a fresh external backup and test it.

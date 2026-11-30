@@ -1,32 +1,49 @@
-# What's New
+## What’s New
 
-Recent Bastille changes, newest first. The GitHub Releases page has downloadable
-images and SHA-256 checksums.
 
-## 1.1.0 · Hyena — 15 November 2026
+Release notes for Bastille OS. Read these before updating.
 
-- Added dedicated Settings pages for Power, Display, Sound, Keyboard, Mouse,
-  Notifications, Language, and Accessibility.
-- Added a configuration editor to Appearance and a consistent design for
-  app-specific settings.
-- Expanded the app store and refreshed native app icons.
 
-[View release 1.1.0](https://github.com/bastille-linux/bastille/releases/tag/v1.1.0)
 
-## 1.0.3 — 13 November 2026
+### 1.1.0 “Hyena” — 15 November 2026
 
-- The updater can resume interrupted downloads.
-- The system clock is synchronized even when it is far out of date, helping
-  update and package verification complete.
 
-[View release 1.0.3](https://github.com/bastille-linux/bastille/releases/tag/v1.0.3)
+The 1.1.0 release expands desktop settings and app discovery.
 
-## 1.0.2 — 13 November 2026
 
-- Changed browser pages to use a light canvas for more legible site rendering.
-- Added the release codename to the About view.
+- Dedicated Settings pages for power, display, sound, keyboard, mouse, notifications, language, and accessibility.
+- Appearance settings include a configuration editor.
+- App settings have a more consistent design.
+- The store catalog is larger and includes refreshed native icons.
 
-[View release 1.0.2](https://github.com/bastille-linux/bastille/releases/tag/v1.0.2)
 
-[All Bastille releases](https://github.com/bastille-linux/bastille/releases) ·
-[Rendered release notes](../www/whats-new.html)
+[Release details and downloads](https://github.com/bastille-linux/bastille/releases/tag/v1.1.0).
+
+
+
+### 1.0.3 — 13 November 2026
+
+
+- Live image downloads can resume after an interrupted transfer.
+- The updater can synchronize the clock when it is incorrect, helping certificate validation and downloads.
+
+
+[Release details](https://github.com/bastille-linux/bastille/releases/tag/v1.0.3).
+
+
+
+### 1.0.2 — 13 November 2026
+
+
+- Added a light browser canvas option.
+- Displayed the distribution codename in About.
+
+
+[Release details](https://github.com/bastille-linux/bastille/releases/tag/v1.0.2).
+
+
+
+### Upgrade guidance
+
+
+Read the release page for image checksums, architecture-specific downloads, and any release-specific instructions. Use [the update guide](updates.html) for live USB and installed-system behavior.
