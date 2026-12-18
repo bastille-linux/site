@@ -15,7 +15,8 @@ Bastille is assembled from Debian packages, live-build configuration, system ser
 ### Desktop and session
 
 
-- **Sway:** Wayland compositor and window management session.
+- **Sway:** default Wayland compositor and window management session.
+- **Window manager registry:** 13 selectable window managers — Sway, i3, Hyprland, Window Maker, labwc, Wayfire, Openbox, bspwm, awesome, herbstluftwm, IceWM, Fluxbox, and spectrwm — chosen at the login screen or in Settings.
 - **greetd:** login/session launcher.
 - **seatd and elogind:** session and device access integration.
 - **PipeWire:** audio and media service stack.
@@ -43,6 +44,13 @@ Bastille is assembled from Debian packages, live-build configuration, system ser
 - **bastille-update:** updates live media images or installed system files/packages depending on the boot mode.
 - **bastille-recovery:** manages local recovery support for installed systems.
 - **bastille-backup:** creates encrypted home-data backups using age.
+
+
+
+### Lyon setup and package backend
+
+
+- **Lyon:** an alternative, opt-in Gentoo-style setup mode and `lyon` command, chosen at install or configured afterward in Settings → Lyon. It installs through a selected backend — binary, source, coded, hybrid, or Flatpak — applies USE-flag-style build options globally or per package, and keeps generations that can be rolled back. It sits alongside, not in place of, the default Debian-binary-package install path.
 
 
 

@@ -54,6 +54,9 @@ Use the computer’s boot menu to choose the USB. Firmware menus differ by manuf
 Start the graphical installer from the desktop and follow its prompts. Review the target disk carefully before confirming. The documented partition layout is a 512 MiB EFI system partition, a 1024 MiB boot partition, and an encrypted LUKS2 container using the remaining space for the root filesystem. The documented minimum disk size is 8 GiB, though more space is advisable for normal use.
 
 
+The installer's **Setup mode** step chooses how packages are installed and managed afterward. The default mode installs from Debian binary packages. **Lyon** is an alternative Gentoo-style mode: it installs through a chosen backend (binary, source, coded, hybrid, or Flatpak), applies USE-flag-style build options, and keeps generations you can roll back to. Lyon is more involved to operate and, for the source and coded backends, slower to update, since packages build on the machine instead of downloading prebuilt binaries. Choose the default mode unless you specifically want Lyon's package control; Lyon can also be configured after installation from Settings → Lyon or the `lyon` command. See [System components](components.html) for how it fits together.
+
+
 Choose a strong disk passphrase and store it safely. The installer currently requires Secure Boot to be disabled. Installation erases the chosen target; disconnect other disks if you want to reduce the risk of selecting the wrong one.
 
 
