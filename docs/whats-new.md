@@ -5,6 +5,27 @@ Release notes for Bastille OS. Read these before updating.
 
 
 
+### 2.0.0 “Crab” — 18 December 2026
+
+
+The 2.0.0 release adds a new setup mode, more window managers, and live-boot hardening.
+
+
+- New default wallpaper: a black-and-white crab, with a light variant. The Hyena wallpapers stay in the gallery.
+- Lyon: a new setup mode and `lyon` command. Pick a backend (binary, source, coded, hybrid, or Flatpak), set Gentoo-style USE flags globally or per package, and roll back to earlier generations. Choose it in the installer under Setup mode, or manage it in Settings → Lyon.
+- 13 window managers: added labwc, Wayfire, Openbox, bspwm, awesome, herbstluftwm, IceWM, Fluxbox, and spectrwm alongside Sway, i3, Hyprland, and Window Maker.
+- Sign-in & Lockout: Settings now controls how often sudo and app prompts ask for a password, and what happens after failed sign-in and sudo attempts, including a new opt-in action that destroys WireGuard, GPG, and duress key material. Read [Security controls](security.html) before enabling it.
+- Rice Store: Settings → Appearance can download checksum-verified shell themes, terminal colors, and window-manager setups.
+- Cleaner icons: third-party app icons are cropped and centered on the dock plate.
+- Restyled lock screen and power menu to match the login screen.
+- Live-boot hardening: the live image now boots with AppArmor enforcing, kernel lockdown, CPU mitigations, and other hardening flags applied from first boot, not only after installation.
+- Boot self-test: CI boots each ISO and checks the desktop, wallpaper, Settings pages, and installer before a release is published.
+
+
+[Release details and downloads](https://github.com/bastille-linux/bastille/releases/tag/v2.0.0).
+
+
+
 ### 1.1.0 “Hyena” — 15 November 2026
 
 

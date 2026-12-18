@@ -47,6 +47,18 @@ The system randomizes its hostname at boot to reduce reuse of a stable local net
 
 
 
+### Sign-in and lockout policy
+
+
+Settings → Sign-in & Lockout controls sudo and app prompt timeouts and what happens after repeated failed sign-in or sudo attempts: a delay, locking the account, logging out, rebooting, powering off, or — opt-in only, never the default — destroying WireGuard, GPG, and duress key material. The key-destruction action is irreversible and does not touch the disk’s bulk data, only key material; anyone who can type wrong passwords can trigger it. Enable it only if you understand and accept that consequence. See [Duress and emergency actions](duress.html) for the separate duress-PIN key-wipe mechanism.
+
+
+### Live-boot hardening
+
+
+Starting with 2.0.0, the live image boots with AppArmor enforcing, kernel lockdown, CPU-vulnerability mitigations, slab hardening, and signed-module enforcement applied from first boot, not only on an installed system. IOMMU and Thunderbolt protections remain installed-system-only, since forcing them by default on arbitrary live-boot hardware can prevent a machine from booting at all.
+
+
 ### What to do
 
 
