@@ -50,7 +50,7 @@ Bastille is assembled from Debian packages, live-build configuration, system ser
 ### Lyon setup and package backend
 
 
-- **Lyon:** an alternative, opt-in Gentoo-style setup mode and `lyon` command, chosen at install or configured afterward in Settings → Lyon. It installs through a selected backend — binary, source, coded, hybrid, or Flatpak — applies USE-flag-style build options globally or per package, and keeps generations that can be rolled back. It sits alongside, not in place of, the default Debian-binary-package install path.
+- **Lyon:** an alternative, opt-in Gentoo-style setup mode and `lyon` command, chosen at install or configured afterward in Settings → Lyon. It installs through a selected backend — binary, source, coded, hybrid, or Flatpak — applies USE-flag-style build options globally or per package, and keeps generations that can be rolled back. `lyon install @music` adds a package set (`lyon sets` lists them), `lyon search` and `lyon info` look packages up, and `lyon diff` compares generations. It sits alongside, not in place of, the default Debian-binary-package install path.
 
 
 

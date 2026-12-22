@@ -5,6 +5,21 @@ Release notes for Bastille OS. Read these before updating.
 
 
 
+### 2.2.1 “Crab” — 22 December 2026
+
+
+Soulseek built in, Lyon package sets, and fixes.
+
+
+- Nicotine+, a free Soulseek client, is preinstalled; the updated Music app opens it from the sidebar. Soulseek is not anonymous without a VPN.
+- Lyon adds package sets and the `sets`, `search`, `info` and `diff` commands.
+- The launcher respects hidden and overridden apps, and Bastille apps use their own icons.
+
+
+[Release details and downloads](https://github.com/bastille-linux/bastille/releases/tag/v2.2.1).
+
+
+
 ### 2.0.0 “Crab” — 18 December 2026
 
 
